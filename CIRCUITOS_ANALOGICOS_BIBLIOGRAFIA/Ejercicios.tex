@@ -1,0 +1,425 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[latin1]{inputenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{makeidx}
+\usepackage{graphicx}
+\usepackage{lmodern}
+\usepackage[left=2cm,right=2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{nccmath}
+\usepackage{diagbox}
+\usepackage{multicol}
+\usepackage{circuitikz}
+\usepackage{tikz}
+\usepackage{color}
+\newcommand{\com}[1]{``#1"}
+\newcommand\intersect[4]{
+  \draw let \p{c} = (intersection of #1--#2 and #3--#4) in (#1) -- ($(\p{c})!0.75mm!(#1)$) to[bend right=90] ($(\p{c})!0.75mm!(#2)$) -- (#2)}
+\newcommand{\Solucion}[1]{\textsl{\textcolor{blue}{\underline{Solución #1} }}}
+\author{Jesus Diego Santa Cruz Basilio}
+\title{Transistores BJT}
+\begin{document}
+\maketitle
+\begin{enumerate}
+\item Hallar las resistencias $R_{1}$ y $R_{2}$ para tener máxima excursión simétrica, graficar las rectas DC y AC. ($\beta=300$ , Silicio) 
+
+\begin{center}
+\begin{circuitikz}
+\draw (0,0) node[npn] (npn){};
+\draw (npn.B) -- (-2,0) to[R] (-2,-2) node[cground]{};
+\draw (-2,0) to[C] (-5,0) to[vco] (-5,-2) node[cground] {};
+\draw (-2,0) to[R=$R_{2}$] (-2,3) -- (0,3);
+\draw (0,3) to[R=1k] (npn.C);
+\draw (npn.E) to[R=0.5k] (0,-2) node[cground]{};
+\draw (npn.C) to[C] (3,0.75) to[R=0.5k] (3,-2) node[cground]{};
+\draw (0,3) to[short] (0,3.4) node[ocirc] {$\hspace{0.2cm}V_{CC}=20V$};
+\draw (-2.2,-1) node[left] {$R_{1}$};
+\draw (-5.5,-1) node[left] {$V_{i}$};
+\end{circuitikz}
+\end{center}
+
+\Solucion{}\\[0.2cm]
+{\large{Análisis en DC}}\\
+\begin{center}
+\begin{circuitikz}
+\draw (0,0) node[npn] (npn1){};
+\draw (npn1.B) -- (-2,0);
+\draw (-2,-2) to[R=$R_{1}$] (-2,0);
+\draw (-2,-2) node[cground]{};
+\draw (-2,0) to[R=$R_{2}$] (-2,2.5) -- (0,2.5);
+\draw (0,2.5) to[R=1k] (npn1.C);
+\draw (npn1.E) to[R=0.5k] (0,-2) node[cground] {};
+\draw (0,2.5) -- (0,3) node[ocirc] {$\hspace{0.3cm}20V$};
+\draw (7,0) node[npn] (npn2) {};
+\draw (4,0) to[R=$R_{B}$] (npn2.B);
+\draw (4,0) to[battery] (4,-2) node[cground]{};
+\draw (npn2.C) to[R=1k] (7,2) -- (7,2.5) node[ocirc]{$\hspace{0.3cm}20V$};
+\draw (npn2.E) to[R=0.5k] (7,-2) node[cground] {};
+\draw (3.5,-1) node[left] {$V_{th}$};
+\draw (11.3,1) node[] {$R_{B}=\dfrac{R_{1}R_{2}}{R_{1}+R_{2}}$};
+\draw (11.3,-0.3) node[] {$V_{th}=\dfrac{20R_{1}}{R_{1}+R_{2}}$};
+\end{circuitikz}
+\end{center}
+Para \textcolor{blue}{Máxima Excursión Simétrica} se debe cumplir
+\begin{align*}
+R_{B}&=\dfrac{\beta\cdot R_{E}}{10}\\[0.2cm]
+R_{B}&=\dfrac{300\cdot 0.5k}{10}=15k
+\end{align*}
+\begin{equation}
+\boxed{R_{B}=15k} \label{eq1}
+\end{equation}
+Planteando las ecuaciones
+\begin{fleqn}
+\begin{align*}
+\ast\hspace{0.2cm} &V_{th}=R_{B}I_{B}+0.7+0.5kI_{E}\qquad;\qquad I_{E}\approx I_{C}\\[0.2cm]
+&V_{th}=15k\cdot\dfrac{I_{C}}{300}+0.7+0.5kI_{C}\\[-0.3cm]
+\end{align*}
+\end{fleqn}
+\begin{equation}
+V_{th}=550I_{C}+0.7\label{eq2}
+\end{equation}
+\begin{fleqn}
+\begin{align*}
+\ast\hspace{0.2cm} &20=1kI_{C}+V_{CE}+0.5kI_{C}\\[-0.3cm]
+%&V_{th}=15k\cdot\dfrac{I_{C}}{300}+0.7+0.5kI_{C}
+\end{align*}
+\end{fleqn}
+\begin{equation}
+20=1.5kI_{C}+V_{CE}\label{eq3}
+\end{equation}
+{\large{Análisis en AC}}\\
+\begin{center}
+\begin{circuitikz}
+\draw (0,0) node[npn] (npn){};
+\draw (npn.C) to[short,i<=$I_{C}$] (2,0.75) -- (4,0.75);
+\draw (2,0.75) to[R=1k] (2,-2) node[cground] {};
+\draw (4,0.75) to[R=0.5k] (4,-2) node[cground] {};
+\draw (npn.E) to[R=0.5k] (0,-2) node[cground] {};
+\draw (npn.B) node[left] {$\cdots$};
+\end{circuitikz}
+\end{center}
+
+\begin{multicols}{2}
+\begin{circuitikz}
+\draw (0,0) node[npn] (npn){};
+\draw (npn.C) to[short,i<=$I_{C}$] (3,0.75);
+\draw (3,0.75) to[R=$\dfrac{1}{3}$k] (3,-2) node[cground] {};
+\draw (npn.E) to[R=0.5k] (0,-2) node[cground] {};
+\draw (npn.B) node[left] {$\cdots$};
+\end{circuitikz}
+\columnbreak
+\vspace*{0.5cm}
+\begin{align*}
+\dfrac{I_{C}}{3}k+V_{CE}+0.5kI_{C}=0
+\end{align*}
+\end{multicols}
+Tomando la igualdad en módulo
+\begin{equation}
+\dfrac{5}{6}kI_{C}=V_{CE}\label{eq4}
+\end{equation}
+De las ecuaciones \eqref{eq3} y \eqref{eq4} se obtiene
+$$\boxed{I_{CQ}=8.571*10^{-3}\qquad\wedge\qquad V_{CEQ}=7.1428}$$
+Teniendo $I_{CQ}$ reemplazamos en \eqref{eq2} :
+$$V_{th}=550*8.571*10^{-3}+0.7$$
+$$\underbrace{V_{th}}_{\dfrac{20R_{1}}{R_{1}+R_{2}}}\hspace*{-0.3cm}=5.414\qquad\wedge\qquad \underbrace{R_{B}}_{\dfrac{R_{1}R_{2}}{R_{1}+R_{2}}}\hspace*{-0.3cm}=15k$$
+De lo cual se obtiene $R_{1}$ y $R_{2}$\\
+$$\boxed{R_{1}=20.567k\Omega}\qquad\wedge\qquad \boxed{R_{2}=55.411k\Omega}$$
+\newpage
+Para graficar las rectas de carga, calcularemos $i_{c_{max}}$ y $V_{CE_{max}}$.
+\begin{fleqn}
+\begin{align*}
+\Rightarrow\qquad i_{c_{max}}&=2I_{CQ}=17.142*10^{-3}\\[0.2cm]
+V_{CE_{max}}&=2V_{CEQ}=14.2856
+\end{align*}
+\end{fleqn}
+\begin{center}
+\begin{tikzpicture}
+\draw[->] (-0.5,0) -- (10,0) node[below] {$V_{CE}(V)$};
+\draw[->] (0,-0.5) -- (0,7) node[left] {$i_{c}(mA)$};
+\draw[color=red,line width=1] (4,0) -- (0,6) node[left] {$17.142$};
+\draw[color=blue,line width=1] (8,0) -- (2,3) -- (0,4) node[left] {$13.33$};
+\draw (2,3) node[circ]{\hspace{0.15cm}Q};
+\draw[dashed] (2,3) -- (0,3) node[left] {$8.571$};
+\draw[dashed] (2,3) -- (2,0) node[below] {$7.1428$};
+\draw[color=blue] (8,0) node[below] {$20$};
+\draw[color=red] (4,0) node[below] {$14.2856$};
+\draw[->, color=red, line width=1.2] (2.9,5) -- (1.2,4.3);
+\draw[->, color=blue, line width=1.2] (7.4,2) -- (6.1,1);
+\draw[color=red] (2.9,5) node[right] {AC};
+\draw[color=blue] (7.4,2) node[right] {DC};
+\end{tikzpicture}
+\end{center}
+\item Hallar las ganancias de corriente y voltaje, además las impedancias de entrada y salida del siguiente amplificador
+\begin{center}
+\begin{circuitikz}
+\draw (0,0) node[npn] (npn){};
+\draw (npn.B) -- (-2,0) to[R] (-2,-2) node[cground]{};
+\draw (-2,0) to[C] (-5,0) to[vco] (-5,-2) node[cground] {};
+\draw (-2,0) to[R=$6k$] (-2,3) -- (0,3);
+\draw (0,3) to[R=0.5k] (npn.C);
+\draw (npn.E) to[R=1k] (0,-2) node[cground]{};
+\draw (npn.C) to[C] (5,0.75) to[R=0.5k] (5,-2) node[cground]{};
+\draw (0,3) to[short] (0,3.4) node[ocirc] {$\hspace{0.2cm}V_{CC}=12V$};
+\draw (npn.E) to[C] (3,-0.75) -- (3,-2) node[cground]{};
+\draw (-2.2,-1) node[left] {$6k$};
+\draw (-5.5,-1) node[left] {$V_{i}$};
+\draw (5,0.75)--(5.5,0.75) node[ocirc] {$\hspace{0.3cm}V_{0}$};
+\end{circuitikz}
+\end{center}
+
+\Solucion{}\\[0.2cm]
+{\large{Análisis en DC :}}\\
+\begin{multicols}{2}
+\begin{circuitikz}
+\draw (0,0) node[npn] (npn){};
+\draw (-3,0) to[R=3k] (npn.B);
+\draw (-3,0) to[battery] (-3,-2) node[cground]{};
+\draw (0,3) to[R=0.5k] (npn.C);
+\draw (npn.E) to[R=1k] (0,-2) node[cground]{};
+\draw (0,3) node[ocirc]{$\hspace{0.3cm}12V$};
+\draw (-3.5,-1) node[left] {$6V$};
+\end{circuitikz}
+
+\columnbreak
+
+\begin{align*}
+6&=3kI_{B}+0.7+1k\cdot\hspace*{-0.2cm}\overbrace{I_{E}}^{(\beta+1)I_{B}}\\[0.2cm]
+5.3&=I_{B}(3k+101k)\\[0.2cm]
+I_{B}&=50.96\mu A
+\end{align*}
+\end{multicols}
+
+{\large{Análisis en AC :}}\\
+\begin{center}
+\begin{circuitikz}
+\draw (0,-2) to[R=3k] (0,0) -- (-0.5,0) node[ocirc]{$\hspace{-0.5cm}V_{i}$};
+\draw (0,-2) node[cground]{};
+\draw (0,0) -- (2,0) to[R=$h_{ie}$,i>^=$i_{b}$] (2,-2) -- (5,-2);
+\draw[american currents] (5,0) to[cI] (5,-2);
+\draw (3.5,-2) node[cground]{};
+\draw (5,0) -- (7,0) -- (9,0) -- (11,0);
+\draw (7,0) to[R=$\dfrac{1}{h_{oe}}$] (7,-2) node[cground] {};
+\draw (9,0) to[R=0.5k] (9,-2) node[cground] {};
+\draw (11,0) to[R=0.5k] (11,-2) node[cground] {};
+\draw (11,0) -- (11.5,0) node[ocirc] {$\hspace{0.3cm}V_{0}$};
+\draw (15,0) node[]{$h_{ie}=\dfrac{(26mV)\cdot\beta}{(\beta+1)I_{B}}$};
+\draw (15,-1) node[]{$\boxed{h_{ie}\approx 0.5k}$};
+\draw (15,-2) node[]{$\boxed{\dfrac{1}{h_{oe}}=1k}$};
+\draw (5.4,-1) node[right] {$100i_{b}$};
+\end{circuitikz}
+\end{center}
+
+Reacomodando el circuito
+
+\begin{center}
+\begin{circuitikz}
+\draw (0,-2) to[R=3k,i_<=0.166$i_{b}$] (0,0) to[short,i_<=$i_{i}$] (-1,0) node[ocirc,]{$\hspace{-0.5cm}V_{i}$};
+\draw (0,-2) node[cground]{};
+\draw (0,0) -- (2,0) to[R=0.5k,i>^=$i_{b}$] (2,-2) -- (5,-2);
+\draw[american currents] (5,0) to[cI] (5,-2);
+\draw (3.5,-2) node[cground]{};
+\draw (5,0) -- (8,0) -- (9,0) -- (11,0);
+\draw (8,0) to[R=$\dfrac{1}{3}$k,i>_=1.5$i_{0}$] (8,-2) node[cground] {};
+%\draw (9,0) to[R=0.5k] (9,-2) node[cground] {};
+\draw (11,0) to[R=0.5k,i>_=$i_{0}$] (11,-2) node[cground] {};
+\draw (11,0) -- (11.5,0) node[ocirc] {$\hspace{0.3cm}V_{0}$};
+\draw (5.4,-1) node[right] {$100i_{b}$};
+\end{circuitikz}
+\end{center}
+$\ast$ Para la ganancia de corriente :\\[0.2cm]
+Del circuito se puede observar
+\begin{align*}
+i_{i}&=1.166i_{b} \quad\wedge\quad 100i_{b}=-2.5i_{0}\\[0.2cm]
+i_{0}&=-40i_{b}
+\end{align*}
+Con lo cual se obtiene
+$$\dfrac{i_{0}}{i_{i}}=\dfrac{-40i_{b}}{1.166i_{b}}$$
+$$\boxed{\dfrac{i_{0}}{i_{i}}=-34.286}$$
+$\ast$ Para la ganancia de Voltaje :
+\begin{align*}
+V_{i}&=0.5k(i_{b})\qquad\wedge\qquad V_{0}=0.5k(i_{0})=0.5k(-40i_{b})
+\end{align*}
+$$\to\quad \dfrac{V_{0}}{V_{i}}=\dfrac{0.5k}{0.5k}\cdot\dfrac{(-40i_{b})}{i_{b}}$$
+$$\boxed{\dfrac{V_{0}}{V_{i}}=-40}$$
+$\ast$ Para la impedancia de entrada :
+$$Z_{i}=3k//0.5k$$
+$$\boxed{Z_{i}=0.428k\Omega}$$
+$\ast$ Para la impedancia de salida :
+$$Z_{0}=0.5k//\dfrac{1}{3}k$$
+$$\boxed{Z_{0}=0.5k\Omega}$$
+
+\item En la siguiente tarjeta, se pide : ($\beta_{1}=10\quad\wedge\quad\beta_2=80$)
+\begin{center}
+\begin{circuitikz}
+\draw (0,0) node[pnp] (pnp) {};
+\draw (pnp.B) -- (-2,0) to[R=6.4M$\Omega$] (-2,-2) node[cground]{};
+\draw (-2,0) to[pC] (-5,0) to[vco] (-5,-2) node[cground]{};
+\draw (-5.5,-1) node[left] {$V_{i}$};
+\draw (pnp.C) -- (1.17,-0.78);
+\draw (2,-0.78) node[npn] (npn) {};
+\draw (npn.E) to[R=2k$\Omega$] (2,-3.2) node[cground]{};
+\draw (pnp.E) -- (2,0.77);
+\draw (npn.C) -- (2,0.77);
+\draw (2,0.77) -- (2.8,0.77) node[ocirc]{$\quad 8.7V$};
+\draw (pnp.E) node[left=5mm, below=-1mm]{Q1};
+\draw (npn.C) node[left=5mm, below=-1mm]{Q2};
+\draw (npn.E) -- (2.8,-1.55) node[ocirc]{$\hspace*{0.3cm} V_{0}$};
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}
+\item Polarización.
+\item $\dfrac{i_{0}}{i_{i}}=\emph{\hspace*{1cm}}$
+\end{enumerate}
+\Solucion{}\\
+\begin{enumerate}
+\item Primero se hará el análisis en \com{DC} par determinar la polarización del transistor, el circuito equivalente en DC es (considerando $C\to\infty$).
+\begin{center}
+\begin{circuitikz}
+\draw (0,0) node[pnp] (pnp) {};
+\draw (pnp.B) -- (-2,0) to[R=6.4M$\Omega$] (-2,-2) node[cground]{};
+\draw (pnp.C) -- (1.17,-0.78);
+\draw (2,-0.78) node[npn] (npn) {};
+\draw (npn.E) to[R=2k$\Omega$] (2,-3.2) node[cground]{};
+\draw (pnp.E) -- (2,0.77);
+\draw (npn.C) -- (2,0.77);
+\draw (2,0.77) -- (2.8,0.77) node[ocirc]{$\quad 8.7V$};
+\draw (pnp.B) to[open,i_>=$i_{B1}$] (-1.3,0);
+\draw (pnp.C) to[open,i_<=$i_{C1}$] (0,-0.6);
+\draw (npn.B) to[open,i>_=$i_{B2}$] (1.7,-0.78);
+\draw (pnp.E) node[left=5mm, below=-1mm]{$Q_{1}$};
+\draw (npn.C) node[left=5mm, below=-1mm]{$Q_{2}$};
+\end{circuitikz}
+\end{center}
+Hallando $I_{B1}$,
+\begin{align*}
+8.7&=0.7+6.4*10^6 I_{B1}\\[0.2cm]
+I_{B1}&=1.25\mu A
+\end{align*}
+siendo $\beta_1 =10$ , entonces
+\begin{align*}
+I_{B1}&=1.25\mu A\\[0.2cm]
+I_{C1}&=12.5\mu A\\[0.2cm]
+I_{E1}&=13.75\mu A
+\end{align*}
+del gráfico notamos que $I_{C1}=I_{B2}$ , por lo tanto
+\begin{align*}
+I_{B2}&=12.5\mu A\\[0.2cm]
+I_{C2}&=1m A\\[0.2cm]
+I_{E2}&=1.0125m A
+\end{align*}
+\item Para el cálculo de $i_0/i_i$ , usaremos el modelo híbrido del transistor.
+\begin{center}
+\begin{circuitikz}
+\draw (0,0) -- (2,0) -- (4,0);
+\draw (0,0) to[vco,i<^=$i_i$] (0,-2) node[cground] {};
+\draw (-0.5,-1) node[left] {$V_{i}$};
+\draw (2,0) to[R=6.4M$\Omega$] (2,-2) node[cground] {};
+\draw (4,0) to[R=20.8k$\Omega$,i<^=$I_{B1}$] (4,-2) -- (7,-2);
+\draw[american currents] (7,0) to[cI] (7,-2);
+\draw (7.45,-1) node[right] {$10I_{B1}$};
+\draw (5.5,-2) node[cground] {};
+\draw (7,0) -- (9,0) to[R=2.08k$\Omega$,i_>=$I_{B2}$] (9,-2) -- (12,-2);
+\draw[american currents] (12,0) to[cI] (12,-2);
+\draw (12.45,-1) node[right] {$80I_{B2}$};
+\draw (10.5,-2) to[R=2k$\Omega$,i>^=$i_{0}$] (10.5,-4) node[cground] {};
+\draw (12,0) -- (14,0) node[cground] {};
+\end{circuitikz}
+\end{center}
+La corriente que pasa por la resistencia de $6.4M\Omega$ podemos considerarlo $\approx 0$ dada las magnitudes de las resistencias, entonces
+\begin{align*}
+i_{i}&=-I_{B1}
+\end{align*}
+también
+\begin{align*}
+i_{0}&=81I_{B2}\quad\wedge\quad I_{B2}=-10I_{B1}
+\end{align*}
+de estas expresiones se obtiene
+\begin{align*}
+\dfrac{i_0}{i_i}&=-81\dfrac{I_{B2}}{I_{B1}}=-81(-10)
+\end{align*}
+$$\boxed{\dfrac{i_0}{i_i}=810}$$
+\end{enumerate}
+\item El siguiente circuito, es un Astable, es decir, los transistores operan en estado de corte y saturación (ON-OFF), produciendo ondas cuadradas. ($C_{1}=14.4nF\quad C_{2}=1.4nF\quad \beta=200$)
+\begin{center}
+\begin{circuitikz}
+\draw (0,0) node[npn,xscale=-1] (npn1){};
+\draw (npn1.E) node[cground] {};
+\draw (npn1.C) -- (0,1) to[R=10k$\Omega$] (0,3);
+\draw (0,3) -- (3,3);
+\draw (3,1) to[pC] (0,1); %node A 3,1
+\draw (1.6,1.4) node[above] {$C_{1}$};
+\draw (6.6,1.4) node[above] {$C_{2}$};
+\draw (3,3) to[R=1M$\Omega$] (3,1);
+\draw (3,3) -- (5,3);
+\draw (5,3) to[R=1M$\Omega$] (5,1);
+\draw (8,1) to[pC] (5,1); %node(B) 5,1
+\draw (8,3) to[R=10k$\Omega$] (8,1);
+\draw (8,3) -- (5,3);
+\draw (8,1) -- (8,0.77);
+\draw (8,0) node[npn] (npn2) {};
+\draw (npn2.E) node[cground] {};
+\draw (npn1.B) -- (3,0); %NPN C
+\draw (npn2.B) -- (5,0); % NPN D
+\draw (pnp.E) node[left=5mm, below=4mm]{$Q_{1}$};
+\draw (npn2.E) node[right=5mm, below=-10mm]{$Q_{2}$};
+\draw (8,3) -- (8.8,3) node[ocirc]{$\quad 10V$};
+\draw (8,1) -- (8.8,1) node[ocirc]{$\quad V_{0}$};
+%\draw[line width=0.5] (5,0) -- (3,1);
+\node (A) at (2.86,1.0658) {};
+\node (B) at (5.13,-0.0685) {};
+\node (C) at (2.86,-0.071) {};
+\node (D) at (5.13,1.07) {};
+\draw (A) -- (B);
+\intersect{C}{D}{A}{B};
+\end{circuitikz}
+\end{center}
+\begin{enumerate}
+\item Graficar $V_{0}(t)$, indicar periodo y amplitud.
+\end{enumerate}
+\Solucion{}\\
+\begin{enumerate}
+\item Para determinar la forma de onda de la salida, partiremos de la ecuación
+$$V_{C}=V_{max}[1-e^{-t/\tau}]$$
+Para $\qquad t=T_{1}\qquad,\qquad V_{C}=\dfrac{V_{CC}}{2}\qquad,\qquad V_{max}=V_{CC}\qquad,\qquad \tau=R_1C_1$\\[0.3cm]
+\begin{center}
+\begin{tikzpicture}[scale=2.4]
+\draw[line width=0.8,->] (-0.5,0)--(2.5,0) node[below] {$t$};
+\draw[line width=0.8,->] (0,-0.5)--(0,1.5) node[left]{$V_{C}$};
+\draw[domain=0:1,color=blue,line width=1] plot(\x,{1-exp(-2.3*\x)}) node[] {};
+\draw[domain=1:2,color=blue,line width=1] plot(\x,{1-exp(-2.3*(\x-1))}) node[] {};
+\draw[dashed, line width=0.7] (1,0.89)--(1,0) node[below] {$T_{1}$};
+\draw[dashed, line width=0.7] (2,0.89)--(2,0) node[below] {$T_{2}$};
+\draw[dashed, line width=0.7] (2,0.89)--(0,0.89) node[left] {$\dfrac{V_{CC}}{2}$};
+\end{tikzpicture}
+\end{center}
+entonces\\
+$$\dfrac{V_{CC}}{2}=V_{CC}*[1-e^{-T_{1}/R_1C_1}]$$\\[-0.4cm]
+$$T_{1}=RC\ln(2)=0.693R_1C_1$$
+$$\boxed{T_{1}=0.693R_{1}C_{1}}$$
+Sabiendo que en la salida se producen ondas cuadradas, entonces
+\begin{center}
+\begin{tikzpicture}[scale=2.4]
+\draw[line width=0.8,->] (-0.5,0)--(2.5,0) node[below] {$t$};
+\draw[line width=0.8,->] (0,-0.5)--(0,1.5) node[left]{$V_{0}$};
+\draw[domain=0:1,color=red,line width=1.2] plot(\x,{0}) node[] {};
+\draw[domain=1:2,color=red,line width=1.2] plot(\x,{0.89}) node[] {};
+\draw[dashed, line width=0.7] (1,0.89)--(1,0) node[below] {$T_{1}$};
+\draw[dashed, line width=0.7] (2,0.89)--(2,0) node[below] {$T_{2}$};
+%\draw (1,0) node[below] {$T_{1}$};
+%\draw (2,0) node[below] {$T_{2}$};
+\draw[dashed, line width=0.7] (1,0.89)--(0,0.89) node[left] {$\dfrac{V_{CC}}{2}$};
+\end{tikzpicture}
+\end{center}
+Como $T_{1}=T_{2}$ , el periodo viene a ser $T=T_{1}+T_{2}$ , por lo cual
+$$T=0.693(R_{1}C_{1}+R_{2}C_{2})$$
+siendo $R_{1}=R_{2}=1M\Omega\quad,\quad C_{1}=14.7nF\quad\wedge\quad C_{2}=1.4nF$\\[0.3cm]
+el periodo es
+$$\therefore\quad \boxed{T=11.15ms}$$
+y siendo $V_{CC}=10$ , entonces
+$$\therefore\quad\boxed{\text{Amplitud}=5V}$$
+\end{enumerate}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,108 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[lmargin=2cm,rmargin=2cm,tmargin=2cm,bmargin=3cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-sloppy]{babel}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=red]{hyperref}
+\usepackage{enumerate}
+\usepackage{wrapfig}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage{graphicx}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{siunitx}
+
+\hypersetup{
+	colorlinks=true,
+	linkcolor=red, % Color del enlace
+	urlcolor=red, % Color de los enlaces URL
+	citecolor=red % Color de las citas
+}
+
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Definiciones de teoremas
+\newtheorem{definicion}{Definición}[section]
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{prueba}{Prueba}[section]
+\newtheorem{corolario}{Corolario}[section]
+\newtheorem{observacion}{Observación}[section]
+\newtheorem{lema}{Lema}[section]
+\newtheorem{ejemplo}{Ejemplo}[section]
+\newtheorem{proposicion}{Proposición}[section]
+
+\newcommand{\Z}{\mathbb{Z}}
+
+\pagestyle{fancy} % Aplicar encabezados y pies de página personalizados a todo el documento
+\fancyhf{} % Limpiar cualquier configuración previa de encabezado y pie de página
+\fancyfoot[C]{\thepage} % Mostrar número de página centrado en el pie
+
+\begin{document}
+	
+	% Configurar el encabezado para la primera página
+	\fancypagestyle{primera_pagina}{
+		\fancyhf{} % Limpiar encabezado y pie de página para la primera página
+		\fancyfoot[C]{\thepage} % Número de página en el pie de la primera página
+	}
+	
+	% Aplicar el estilo de la primera página
+	\thispagestyle{primera_pagina}
+	
+	\begin{wrapfigure}{l}{0.2\linewidth}
+		\centering
+		\vspace*{-1cm}
+		\hspace*{-1cm}
+		\includegraphics[scale=0.06]{escudouni.png}
+	\end{wrapfigure}
+	
+	\setlength{\parindent}{0pt}
+	
+	\hspace{-1.2cm}
+	UNIVERSIDAD NACIONAL DE INGENIERÍA
+	
+	\hspace{-1.2cm}
+	FACULTAD DE CIENCIAS
+	
+	\hspace{-1.2cm}
+	ESCUELA PROFESIONAL DE FÍSICA \hfill Ciclo 2025-I
+	
+	\vspace{1cm}
+	
+	\hspace{-4cm}
+	{\bfseries{Curso:}} Circuitos Analógicos - CF3E1 A
+	
+	\hspace{-4cm}
+	{\bfseries{Profesores:}} Luis Rueda Ráez, Roberto Salazar Rodriguez, Americo Orccohuarancca Nina
+	
+	\begin{center}
+		\fbox{\parbox{\textwidth}{    
+				\begin{itemize}
+					\item {\bfseries{Alumno}}: Guido Luis Vásquez Bautista
+					\item {\bfseries{Código}}: 20171206G
+				\end{itemize}
+		}}
+		
+		\vspace{0.5cm}
+		
+		\rule{17cm}{0mm}
+		{\bfseries{\LARGE{Laboratorio 10}}}
+		\rule{17cm}{0.3mm}
+	\end{center} 
+	\section{¿Qué es una fuente de voltaje regulada?}
+	Una fuente de voltaje regulada es un circuito electrónico en el cual proporciona un voltaje de salida constante independientemente de las variaciones que puede haber en un voltaje de entrada o corriente de carga.\\
+	Se caracteríza por que mantiene un voltaje de salida en un valor fijo, posee un bajo risado, es decir filtran las fluctuaciones generadas por componentes rectificadores, y en algunos casos tienen protectores para contra cortocircuitos, sobretensiones o sobrecorrientes.
+	\section{¿Qué incluye la fase final de regulación?¿Cuál es su función?}
+	En la fase final de una fuente de voltaje, lo mas importante s el circuito regulador, con el que componen, un tranformador que reduce el voltaje alterno en un voltaje más manejable. Luego se tendrá que rectificar, usando un puente de diodos que evitarán un voltaje negativo, luego se usará un filtrador para atenuar la señal y finalmente se utilizará un regulador para eliminar los pequeños risados que aún estén presentes.
+	
+	
+\end{document}

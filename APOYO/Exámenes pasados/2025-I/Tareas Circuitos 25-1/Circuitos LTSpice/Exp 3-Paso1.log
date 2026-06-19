@@ -1,0 +1,14 @@
+LTspice 24.1.5 for Windows
+Circuit: D:\LDRR\Clases\Clases UNI\Electronica analogica\2025-1\LTSpice\Exp 3-Paso1.net
+Start Time: Mon Mar 17 19:30:46 2025
+solver = Normal
+Maximum thread count: 8
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration for .op point succeeded.
+Total elapsed time: 0.040 seconds.
+
+Files loaded:
+D:\LDRR\Clases\Clases UNI\Electronica analogica\2025-1\LTSpice\Exp 3-Paso1.net
+
